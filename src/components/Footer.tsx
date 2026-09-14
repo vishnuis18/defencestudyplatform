@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Shield, Medal, BookOpen, GraduationCap, Heart, ExternalLink, MapPin } from "lucide-react";
 
 export default function Footer() {
@@ -27,8 +28,16 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Brand & Vision */}
           <div className="space-y-4">
-            <div className="flex items-center gap-2">
-              <span className="text-2xl">🇮🇳</span>
+            <div className="flex items-center gap-3">
+              <div className="relative w-10 h-10 shrink-0">
+                <Image
+                  src="/images/veer-bharat-logo.png"
+                  alt="Veer Bharat Logo"
+                  fill
+                  sizes="40px"
+                  className="object-contain drop-shadow-[0_2px_8px_rgba(212,175,55,0.25)]"
+                />
+              </div>
               <span className="text-lg font-black text-slate-100 tracking-wider">
                 VEER BHARAT
               </span>
@@ -56,6 +65,11 @@ export default function Footer() {
               Digital Library
             </h3>
             <ul className="space-y-2 text-xs">
+              <li>
+                <Link href="/about" className="hover:text-amber-300 transition-colors font-semibold text-amber-400/90">
+                  About Veer Bharat
+                </Link>
+              </li>
               <li>
                 <Link href="/heroes" className="hover:text-amber-300 transition-colors">
                   Stories of Supreme Sacrifice (Storybooks)
@@ -149,7 +163,11 @@ export default function Footer() {
           <div>
             Veer Bharat • Remember the Brave. Learn the Nation. Serve with Knowledge.
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
+            <Link href="/about" className="hover:text-amber-300 text-slate-400 transition-colors">
+              About Portal
+            </Link>
+            <span className="text-slate-700">•</span>
             <span className="text-slate-400 font-mono text-[11px]">Jai Hind 🇮🇳 Vande Mataram</span>
           </div>
         </div>

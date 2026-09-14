@@ -2,9 +2,9 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
-  Search,
   Medal,
   Shield,
   Rocket,
@@ -14,12 +14,12 @@ import {
   Landmark,
   GraduationCap,
   Bot,
-  Music,
-  Volume2,
   Menu,
-  X
+  X,
+  Info
 } from "lucide-react";
-import TopDownSearch from "./TopDownSearch";
+import LiveDateTime from "./LiveDateTime";
+import Stopwatch from "./Stopwatch";
 
 interface NavItem {
   id: string;
@@ -32,10 +32,7 @@ interface NavItem {
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [isPlayingAudio, setIsPlayingAudio] = useState(false);
-  const audioCtxRef = useRef<AudioContext | null>(null);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -46,73 +43,10 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Close mobile menu & search on path change
+  // Close mobile menu on path change
   useEffect(() => {
     setMobileMenuOpen(false);
-    setMobileSearchOpen(false);
   }, [pathname]);
-
-  // Ceremonial Bugle Fanfare Synthesizer
-  const stopAudio = () => {
-    if (audioCtxRef.current) {
-      audioCtxRef.current.close().catch(() => {});
-      audioCtxRef.current = null;
-    }
-    setIsPlayingAudio(false);
-  };
-
-  const playBugleFanfare = () => {
-    try {
-      const AudioCtx =
-        window.AudioContext ||
-        (window as unknown as { webkitAudioContext: typeof AudioContext })
-          .webkitAudioContext;
-      const ctx = new AudioCtx();
-      audioCtxRef.current = ctx;
-
-      const now = ctx.currentTime + 0.08;
-      const notes = [
-        { f: 261.63, d: 0.28 }, // C4
-        { f: 329.63, d: 0.28 }, // E4
-        { f: 392.0, d: 0.45 }, // G4
-        { f: 329.63, d: 0.25 }, // E4
-        { f: 392.0, d: 0.25 }, // G4
-        { f: 523.25, d: 0.75 } // C5
-      ];
-
-      notes.forEach((n, idx) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(n.f, now + idx * 0.3);
-
-        gain.gain.setValueAtTime(0, now + idx * 0.3);
-        gain.gain.linearRampToValueAtTime(0.12, now + idx * 0.3 + 0.04);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.3 + n.d);
-
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-
-        osc.start(now + idx * 0.3);
-        osc.stop(now + idx * 0.3 + n.d);
-      });
-
-      setIsPlayingAudio(true);
-      setTimeout(() => {
-        setIsPlayingAudio(false);
-      }, 3200);
-    } catch {
-      setIsPlayingAudio(false);
-    }
-  };
-
-  const toggleFanfare = () => {
-    if (isPlayingAudio) {
-      stopAudio();
-    } else {
-      playBugleFanfare();
-    }
-  };
 
   const navItems: NavItem[] = [
     {
@@ -183,17 +117,21 @@ export default function Navbar() {
           : "bg-[#090d14]/90 backdrop-blur-sm"
       }`}
     >
-      {/* Tricolour Accent Line */}
-      <div className="tiranga-line w-full" />
-
-      {/* TOP BAR: Brand, Normal Top-Down Search, & Quick Utilities */}
+      {/* TOP BAR: Brand & Quick Utilities */}
       <div className="border-b border-slate-800/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 gap-4">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-3 group shrink-0">
-              <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-gradient-to-br from-amber-500 via-orange-600 to-emerald-700 flex items-center justify-center shadow-md shadow-amber-950/40 group-hover:scale-105 transition-transform">
-                <span className="text-white font-bold text-lg">🇮🇳</span>
+              <div className="relative w-11 h-11 sm:w-12 sm:h-12 shrink-0 group-hover:scale-105 transition-transform">
+                <Image
+                  src="/images/veer-bharat-logo.png"
+                  alt="Veer Bharat Indian Armed Forces Emblem Logo"
+                  fill
+                  sizes="48px"
+                  className="object-contain drop-shadow-[0_2px_10px_rgba(212,175,55,0.3)]"
+                  priority
+                />
               </div>
               <div className="flex flex-col">
                 <div className="flex items-center gap-2">
@@ -210,48 +148,19 @@ export default function Navbar() {
               </div>
             </Link>
 
-            {/* Normal Inline Top-Down Search Input (No Modal, Direct Top-Down Dropdown) */}
-            <div className="hidden md:block flex-1 max-w-md lg:max-w-lg z-30">
-              <TopDownSearch />
-            </div>
-
             {/* Right Utility Actions */}
-            <div className="flex items-center gap-2.5 shrink-0">
-              {/* Bugle Fanfare Button */}
-              <button
-                onClick={toggleFanfare}
-                title={
-                  isPlayingAudio
-                    ? "Mute Fanfare"
-                    : "Play Ceremonial Bugle Fanfare"
-                }
-                className={`flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all duration-200 ${
-                  isPlayingAudio
-                    ? "bg-amber-500/20 text-amber-300 border-amber-500/50 shadow-[0_0_12px_rgba(251,191,36,0.3)] animate-pulse"
-                    : "bg-slate-900/80 hover:bg-slate-800 text-slate-300 hover:text-amber-300 border-slate-750/80 hover:border-amber-500/30"
-                }`}
-              >
-                {isPlayingAudio ? (
-                  <Volume2 className="w-4 h-4 text-amber-400" />
-                ) : (
-                  <Music className="w-4 h-4 text-slate-400" />
-                )}
-                <span className="hidden sm:inline">
-                  {isPlayingAudio ? "Fanfare Playing" : "Fanfare"}
-                </span>
-                {isPlayingAudio && (
-                  <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
-                )}
-              </button>
+            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+              <LiveDateTime />
+              <Stopwatch />
 
-              {/* Mobile Search Toggle Button */}
-              <button
-                onClick={() => setMobileSearchOpen(!mobileSearchOpen)}
-                className="md:hidden w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-300 hover:text-white"
-                aria-label="Toggle search"
+              <Link
+                href="/about"
+                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white bg-slate-900/80 hover:bg-slate-800 border border-slate-800 transition-colors"
+                title="About Veer Bharat"
               >
-                <Search className="w-4 h-4 text-amber-400" />
-              </button>
+                <Info className="w-3.5 h-3.5 text-amber-400" />
+                <span>About</span>
+              </Link>
 
               {/* Mobile Menu Toggle Button */}
               <button
@@ -268,13 +177,6 @@ export default function Navbar() {
             </div>
           </div>
         </div>
-
-        {/* Mobile Inline Search Bar (Expands Top-Down on Mobile) */}
-        {mobileSearchOpen && (
-          <div className="md:hidden px-4 py-2.5 bg-[#0a0e16] border-b border-slate-800 animate-in slide-in-from-top-2 duration-150">
-            <TopDownSearch />
-          </div>
-        )}
       </div>
 
       {/* SUB-NAV BAR: Dedicated, Clean, Single-Line Navigation Tabs */}
@@ -316,11 +218,6 @@ export default function Navbar() {
                     >
                       {item.badge}
                     </span>
-                  )}
-
-                  {/* Active Indicator Dot */}
-                  {isActive && (
-                    <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-amber-400 shadow-[0_0_6px_#f59e0b]" />
                   )}
                 </Link>
               );
@@ -396,23 +293,19 @@ export default function Navbar() {
             })}
           </div>
 
-          {/* Mobile Fanfare Button */}
-          <button
-            onClick={toggleFanfare}
-            className="w-full py-2.5 rounded-2xl bg-white/[0.05] border border-white/10 text-xs font-medium text-amber-300 flex items-center justify-center gap-2 hover:bg-white/[0.1] transition-colors"
+          <Link
+            href="/about"
+            className="flex items-center gap-2.5 p-3 rounded-2xl border border-white/10 bg-white/[0.04] text-slate-300 hover:bg-white/[0.08] text-xs font-medium"
           >
-            {isPlayingAudio ? (
-              <>
-                <Volume2 className="w-4 h-4 animate-pulse" />
-                <span>Playing Ceremonial Bugle...</span>
-              </>
-            ) : (
-              <>
-                <Music className="w-4 h-4" />
-                <span>Play Ceremonial Bugle Fanfare</span>
-              </>
-            )}
-          </button>
+            <Info className="w-4 h-4 text-amber-400 shrink-0" />
+            <span>About Veer Bharat</span>
+          </Link>
+
+          {/* Mobile Utility Bar (Date, Time & Stopwatch) */}
+          <div className="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
+            <LiveDateTime />
+            <Stopwatch />
+          </div>
         </div>
       )}
     </header>

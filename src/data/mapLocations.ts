@@ -243,5 +243,97 @@ export const STRATEGIC_MAP_LOCATIONS: StrategicMapLocation[] = [
       "India's first and only operational unified Tri-Service Theatre Command, established in October 2001.",
       "Command rotates among Army, Navy, and Air Force three-star commanders."
     ]
+  },
+  {
+    id: "daulat-beg-oldie",
+    name: "Daulat Beg Oldie (DBO) & Sub-Sector North",
+    hindiName: "दौलत बेग ओल्डी",
+    region: "Sub-Sector North, Karakoram, Eastern Ladakh",
+    category: "High-Altitude Battlefield",
+    latitude: 35.35,
+    longitude: 77.92,
+    svgCoords: { x: 39, y: 10 },
+    altitudeOrSeaDepth: "16,614 ft (5,064 m)",
+    strategicImportance: "World's highest operational airstrip, situated just 9 km south of the Karakoram Pass and 8 km northwest of the Aksai Chin LAC. Secures India's northernmost geopolitical frontier.",
+    majorOperationsAndWars: ["1962 Sino-Indian War", "Operation Falcon", "C-130J Super Hercules landing (2013)"],
+    associatedHeroes: [
+      { name: "Air Commodore Suryakant Chafekar", award: "AVSM, SC", action: "Pioneered the historic reactivation of DBO with AN-32 transport aircraft." },
+      { name: "Group Captain Tejit Singh", award: "Vir Chakra", action: "Executed tactical landing of C-130J Super Hercules at DBO." }
+    ],
+    terrainAndWeather: "Arid high-altitude plateau with extreme hypoxia, razor-sharp gravel, and winter temperatures under -45°C.",
+    examHighlights: [
+      "World's highest operational advanced landing ground (ALG) at 16,614 feet.",
+      "Terminal destination of the strategic 255 km Darbuk-Shyok-Daulat Beg Oldie (DS-DBO) road.",
+      "Key strategic asset overseeing the Karakoram Highway and Shaksgam Valley."
+    ]
+  },
+  {
+    id: "tawang-bumla",
+    name: "Tawang & Bum La Pass",
+    hindiName: "तवांग एवं बुम ला दर्रा",
+    region: "Tawang District, Arunachal Pradesh",
+    category: "Strategic Border Node",
+    latitude: 27.58,
+    longitude: 91.86,
+    svgCoords: { x: 80, y: 31 },
+    altitudeOrSeaDepth: "15,200 ft (4,630 m)",
+    strategicImportance: "High mountain pass on the McMahon Line connecting Tawang to southern Tibet. Vital gateway commanding the Kameng sector and protecting the Brahmaputra Valley.",
+    majorOperationsAndWars: ["1962 Sino-Indian War (Battle of Bum La)", "2022 Yangtse Clash"],
+    associatedHeroes: [
+      { name: "Subedar Joginder Singh", award: "Param Vir Chakra (Posthumous)", action: "Held Bum La against three waves of Chinese assaults with 1 Sikh, eliminating dozens with bayonets." },
+      { name: "Rifleman Jaswant Singh Rawat", award: "Maha Vir Chakra (Posthumous)", action: "Fought solo for 72 hours at Jaswant Garh, holding off hundreds of enemy troops." }
+    ],
+    terrainAndWeather: "Rugged alpine terrain with heavy blizzards, dense cloud cover, and sheer cliff descents.",
+    examHighlights: [
+      "Subedar Joginder Singh was awarded the PVC for his legendary last stand at Bum La.",
+      "Jaswant Garh memorial near Sela Pass honors Rifleman Jaswant Singh Rawat of 4 Garhwal Rifles.",
+      "Tawang Monastery is the largest monastery in India and second largest in the world."
+    ]
+  },
+  {
+    id: "pokhran-test-range",
+    name: "Pokhran Field Firing Range",
+    hindiName: "पोखरण परीक्षण रेंज",
+    region: "Jaisalmer District, Thar Desert, Rajasthan",
+    category: "Missile Test Range & Airbase",
+    latitude: 27.02,
+    longitude: 71.75,
+    svgCoords: { x: 25, y: 33 },
+    altitudeOrSeaDepth: "Desert Firing Grounds",
+    strategicImportance: "India's premier weapons, artillery, and nuclear testing range in the Thar Desert. Proving ground for indigenous tanks (Arjun Mk-1A), artillery (ATAGS, Dhanush), and aerial strikes.",
+    majorOperationsAndWars: ["Operation Smiling Buddha (1974)", "Operation Shakti (Pokhran-II, 1998)", "Exercise Vayu Shakti"],
+    associatedHeroes: [
+      { name: "Dr. A.P.J. Abdul Kalam", award: "Bharat Ratna", action: "Scientific coordinator for Operation Shakti, successfully keeping tests hidden from CIA spy satellites." },
+      { name: "Dr. R. Chidambaram", award: "Padma Vibhushan", action: "Led nuclear device engineering and physics teams during Pokhran-II." }
+    ],
+    terrainAndWeather: "Vast expanse of sandy, arid scrubland; surface temperatures routinely surpass 50°C during summer trials.",
+    examHighlights: [
+      "National Technology Day is celebrated every year on 11 May to commemorate Operation Shakti (1998).",
+      "India declared itself a full nuclear weapons state after the five detonations on 11 and 13 May 1998.",
+      "Host to IAF Exercise Vayu Shakti demonstrating day-and-night precision fire power."
+    ]
+  },
+  {
+    id: "ambala-air-force-station",
+    name: "Air Force Station Ambala",
+    hindiName: "वायु सेना स्टेशन अंबाला",
+    region: "Ambala, Haryana",
+    category: "Missile Test Range & Airbase",
+    latitude: 30.37,
+    longitude: 76.81,
+    svgCoords: { x: 33, y: 22 },
+    altitudeOrSeaDepth: "900 ft (Northern Plains)",
+    strategicImportance: "One of the oldest and most strategically vital forward fighter airbases of the Indian Air Force. Home to No. 17 Squadron 'Golden Arrows' operating the Dassault Rafale fighter aircraft.",
+    majorOperationsAndWars: ["1965 Indo-Pak Air War", "1971 Indo-Pak War", "1999 Operation Safed Sagar", "Induction of Rafale (2020)"],
+    associatedHeroes: [
+      { name: "Wing Commander Trevor Keelor", award: "Vir Chakra", action: "Scored IAF's first aerial victory in a Folland Gnat over PAF Sabre (Ambala)." },
+      { name: "Flying Officer Nirmal Jit Singh Sekhon", award: "Param Vir Chakra (Posthumous)", action: "Trained and operated with 18 Squadron associated with Ambala & Srinagar airfields." }
+    ],
+    terrainAndWeather: "Northern Gangetic plains with extreme smog/fog in winter and intense dry heat in summer.",
+    examHighlights: [
+      "Home base for India's first squadron of Dassault Rafale multirole omnirole fighter jets (17 Squadron 'Golden Arrows').",
+      "Known as the cradle of IAF fighter aviation, founded in 1948.",
+      "Equipped with SCALP cruise missiles and Meteor beyond-visual-range air-to-air missiles."
+    ]
   }
 ];

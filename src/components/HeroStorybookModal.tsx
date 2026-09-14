@@ -252,18 +252,34 @@ export default function HeroStorybookModal({
                           onClick={() => handleSelectQuizOption(qIdx, 1)}
                           className={`w-full text-left p-3 rounded-lg text-xs font-medium border transition-colors flex items-center justify-between ${
                             revealedExplanations[qIdx]
-                              ? "bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border-emerald-500/50"
-                              : "bg-slate-800/40 hover:bg-slate-800/80 border-slate-700/50"
+                              ? themeMode === "parchment"
+                                ? "bg-emerald-100 text-emerald-950 border-emerald-400 font-semibold"
+                                : "bg-emerald-500/20 text-emerald-300 border-emerald-500/50"
+                              : themeMode === "parchment"
+                              ? "bg-[#ede4d0] text-[#2c2217] hover:bg-[#e4dac2] border-[#cfc0a2]"
+                              : "bg-slate-800/40 hover:bg-slate-800/80 border-slate-700/50 text-slate-300"
                           }`}
                         >
                           <span>Reveal Model Answer</span>
-                          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                          <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                         </button>
                       </div>
 
                       {revealedExplanations[qIdx] && (
-                        <div className="mt-3 p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-xs leading-relaxed">
-                          <strong className="text-emerald-700 dark:text-emerald-400 block mb-1">
+                        <div
+                          className={`mt-3 p-3 rounded-lg border text-xs leading-relaxed ${
+                            themeMode === "parchment"
+                              ? "bg-emerald-100/70 border-emerald-300 text-emerald-950 font-medium"
+                              : "bg-emerald-500/10 border-emerald-500/30 text-emerald-200"
+                          }`}
+                        >
+                          <strong
+                            className={`block mb-1 font-bold ${
+                              themeMode === "parchment"
+                                ? "text-emerald-900"
+                                : "text-emerald-400"
+                            }`}
+                          >
                             Correct Answer:
                           </strong>
                           {q.answer}
@@ -311,7 +327,7 @@ export default function HeroStorybookModal({
                 {/* Chapter Narrative Paragraphs */}
                 <div className="mt-6 space-y-5 text-sm sm:text-base leading-relaxed font-serif">
                   {currentChapter.narrative.map((para, pIdx) => (
-                    <p key={pIdx} className="first-letter:text-3xl first-letter:font-black first-letter:mr-1 first-letter:float-left first-letter:leading-none">
+                    <p key={pIdx}>
                       {para}
                     </p>
                   ))}
@@ -332,12 +348,36 @@ export default function HeroStorybookModal({
 
                 {/* Exam Point Callout */}
                 {currentChapter.examHighlight && (
-                  <div className="mt-6 p-4 rounded-xl border border-emerald-600/30 bg-emerald-500/10 text-xs sm:text-sm">
-                    <div className="flex items-center gap-1.5 text-emerald-700 font-bold uppercase tracking-wider text-[11px] mb-1">
-                      <GraduationCap className="w-4 h-4 text-emerald-600" />
+                  <div
+                    className={`mt-6 p-4 rounded-xl border text-xs sm:text-sm ${
+                      themeMode === "parchment"
+                        ? "border-emerald-700/30 bg-emerald-700/10 text-emerald-950"
+                        : "border-emerald-500/30 bg-emerald-500/10 text-emerald-200"
+                    }`}
+                  >
+                    <div
+                      className={`flex items-center gap-1.5 font-bold uppercase tracking-wider text-[11px] mb-1.5 ${
+                        themeMode === "parchment"
+                          ? "text-emerald-900"
+                          : "text-emerald-400"
+                      }`}
+                    >
+                      <GraduationCap
+                        className={`w-4 h-4 ${
+                          themeMode === "parchment"
+                            ? "text-emerald-800"
+                            : "text-emerald-400"
+                        }`}
+                      />
                       What an Aspirant Should Remember
                     </div>
-                    <p className="leading-relaxed text-emerald-950 dark:text-emerald-200">
+                    <p
+                      className={`leading-relaxed font-semibold ${
+                        themeMode === "parchment"
+                          ? "text-emerald-950"
+                          : "text-emerald-100"
+                      }`}
+                    >
                       {currentChapter.examHighlight}
                     </p>
                   </div>
@@ -409,7 +449,13 @@ export default function HeroStorybookModal({
 
               <div className="space-y-4 text-xs">
                 {/* Hero Quick Metrics */}
-                <div className="p-3 rounded-xl bg-black/5 dark:bg-white/5 space-y-2">
+                <div
+                  className={`p-3 rounded-xl space-y-2 ${
+                    themeMode === "parchment"
+                      ? "bg-black/5 text-[#2c2217]"
+                      : "bg-white/5 text-slate-200"
+                  }`}
+                >
                   <div>
                     <span className="opacity-60 block text-[10px] uppercase font-bold">Rank at Sacrifice</span>
                     <span className="font-semibold">{hero.examFacts.rankAtSacrifice}</span>

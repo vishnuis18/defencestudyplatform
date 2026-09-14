@@ -4,23 +4,16 @@ import React, { useState } from "react";
 import {
   MapPin,
   Shield,
-  Compass,
   Crosshair,
-  Flame,
-  Radio,
-  ExternalLink,
-  ChevronRight,
-  Info,
-  Medal,
-  Award
+  Medal
 } from "lucide-react";
-import { STRATEGIC_MAP_LOCATIONS, StrategicMapLocation } from "@/data/mapLocations";
+import { STRATEGIC_MAP_LOCATIONS } from "@/data/mapLocations";
 
 export default function StrategicDefenceMap() {
-  const [selectedLocation, setSelectedLocation] = useState<StrategicMapLocation>(
-    STRATEGIC_MAP_LOCATIONS[0]
+  const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [selectedLocationId, setSelectedLocationId] = useState<string>(
+    STRATEGIC_MAP_LOCATIONS[0].id
   );
-  const [filterCategory, setFilterCategory] = useState<string>("All");
 
   const categories = [
     "All",
@@ -31,9 +24,30 @@ export default function StrategicDefenceMap() {
     "Missile Test Range & Airbase"
   ];
 
-  const filteredLocations = STRATEGIC_MAP_LOCATIONS.filter(
-    (loc) => filterCategory === "All" || loc.category === filterCategory
-  );
+  // Filter locations according to selectedCategory
+  const filteredLocations =
+    selectedCategory === "All"
+      ? STRATEGIC_MAP_LOCATIONS
+      : STRATEGIC_MAP_LOCATIONS.filter((loc) => loc.category === selectedCategory);
+
+  // Active location is either the currently selected one if it is in filteredLocations,
+  // or the first one in filteredLocations
+  const activeLocation =
+    filteredLocations.find((loc) => loc.id === selectedLocationId) ||
+    filteredLocations[0] ||
+    STRATEGIC_MAP_LOCATIONS[0];
+
+  // Category switch handler: updates category and sets active location to the first location in that category
+  const handleCategorySelect = (cat: string) => {
+    setSelectedCategory(cat);
+    const newFiltered =
+      cat === "All"
+        ? STRATEGIC_MAP_LOCATIONS
+        : STRATEGIC_MAP_LOCATIONS.filter((loc) => loc.category === cat);
+    if (newFiltered.length > 0) {
+      setSelectedLocationId(newFiltered[0].id);
+    }
+  };
 
   return (
     <div className="space-y-6">
@@ -42,9 +56,9 @@ export default function StrategicDefenceMap() {
         {categories.map((cat) => (
           <button
             key={cat}
-            onClick={() => setFilterCategory(cat)}
+            onClick={() => handleCategorySelect(cat)}
             className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${
-              filterCategory === cat
+              selectedCategory === cat
                 ? "bg-amber-500 text-slate-950 font-bold shadow-md shadow-amber-950/40"
                 : "bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800"
             }`}
@@ -52,6 +66,39 @@ export default function StrategicDefenceMap() {
             {cat}
           </button>
         ))}
+      </div>
+
+      {/* Station Selector Sub-pills (clean selection within the active category) */}
+      <div className="flex flex-wrap items-center gap-2 p-2.5 rounded-2xl bg-slate-950/80 border border-slate-800">
+        <span className="text-xs text-slate-400 font-mono flex items-center gap-1.5 px-2">
+          <Crosshair className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+          <span className="font-semibold uppercase tracking-wider text-[11px]">
+            {selectedCategory === "All" ? "All Strategic Stations" : selectedCategory} ({filteredLocations.length}):
+          </span>
+        </span>
+        <div className="flex flex-wrap items-center gap-1.5">
+          {filteredLocations.map((loc) => {
+            const isSelected = activeLocation.id === loc.id;
+            return (
+              <button
+                key={loc.id}
+                onClick={() => setSelectedLocationId(loc.id)}
+                className={`px-3 py-1 rounded-xl text-xs transition-all flex items-center gap-1.5 ${
+                  isSelected
+                    ? "bg-amber-500/20 text-amber-300 border border-amber-500/50 font-bold shadow-sm"
+                    : "bg-slate-900 text-slate-400 hover:bg-slate-800 hover:text-slate-200 border border-slate-800"
+                }`}
+              >
+                <span
+                  className={`w-1.5 h-1.5 rounded-full ${
+                    isSelected ? "bg-amber-400 animate-pulse" : "bg-slate-600"
+                  }`}
+                />
+                <span>{loc.name.split(" (")[0].split(" —")[0]}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Main Map & Intelligence Grid */}
@@ -69,8 +116,8 @@ export default function StrategicDefenceMap() {
             </div>
           </div>
 
-          <div className="absolute top-4 right-4 z-10 text-[11px] font-mono text-slate-500 hidden sm:block">
-            COORDINATES: {selectedLocation.latitude.toFixed(2)}°N, {selectedLocation.longitude.toFixed(2)}°E
+          <div className="absolute top-4 right-4 z-10 text-[11px] font-mono text-slate-400 hidden sm:block">
+            COORDINATES: {activeLocation.latitude.toFixed(2)}°N, {activeLocation.longitude.toFixed(2)}°E
           </div>
 
           {/* India Tactical Map SVG */}
@@ -139,7 +186,7 @@ export default function StrategicDefenceMap() {
 
               {/* Interactive Location Markers */}
               {filteredLocations.map((loc) => {
-                const isSelected = selectedLocation.id === loc.id;
+                const isSelected = activeLocation.id === loc.id;
                 // Scale svgCoords (0-100) to SVG viewbox (500x620)
                 const cx = (loc.svgCoords.x / 100) * 500;
                 const cy = (loc.svgCoords.y / 100) * 620;
@@ -147,7 +194,7 @@ export default function StrategicDefenceMap() {
                 return (
                   <g
                     key={loc.id}
-                    onClick={() => setSelectedLocation(loc)}
+                    onClick={() => setSelectedLocationId(loc.id)}
                     className="cursor-pointer group"
                   >
                     {/* Animated Pulsing Ring */}
@@ -192,7 +239,7 @@ export default function StrategicDefenceMap() {
 
           {/* Map Helper Prompt */}
           <p className="text-[11px] text-slate-500 font-mono mt-2 text-center">
-            Click any pulsating hotspot above to open military intelligence briefing
+            Click any pulsating hotspot above or station pill to open military intelligence briefing
           </p>
         </div>
 
@@ -202,11 +249,11 @@ export default function StrategicDefenceMap() {
             {/* Sector Category Pill */}
             <div className="flex items-center justify-between gap-2">
               <span className="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/30">
-                {selectedLocation.category}
+                {activeLocation.category}
               </span>
-              {selectedLocation.altitudeOrSeaDepth && (
+              {activeLocation.altitudeOrSeaDepth && (
                 <span className="text-xs font-mono text-slate-400">
-                  Alt: {selectedLocation.altitudeOrSeaDepth}
+                  Alt: {activeLocation.altitudeOrSeaDepth}
                 </span>
               )}
             </div>
@@ -215,13 +262,13 @@ export default function StrategicDefenceMap() {
             <div>
               <h2 className="text-xl sm:text-2xl font-bold text-slate-100 flex items-center gap-2">
                 <Crosshair className="w-5 h-5 text-amber-400 shrink-0" />
-                <span>{selectedLocation.name}</span>
+                <span>{activeLocation.name}</span>
               </h2>
               <div className="flex items-center gap-2 text-xs text-slate-400 mt-1">
                 <MapPin className="w-3.5 h-3.5 text-rose-400" />
-                <span>{selectedLocation.region}</span>
-                {selectedLocation.hindiName && (
-                  <span className="text-slate-500">({selectedLocation.hindiName})</span>
+                <span>{activeLocation.region}</span>
+                {activeLocation.hindiName && (
+                  <span className="text-slate-500">({activeLocation.hindiName})</span>
                 )}
               </div>
             </div>
@@ -233,7 +280,7 @@ export default function StrategicDefenceMap() {
                 <span>Strategic Military Significance</span>
               </div>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                {selectedLocation.strategicImportance}
+                {activeLocation.strategicImportance}
               </p>
             </div>
 
@@ -243,7 +290,7 @@ export default function StrategicDefenceMap() {
                 Major Operations &amp; Battles:
               </span>
               <div className="flex flex-wrap gap-1.5">
-                {selectedLocation.majorOperationsAndWars.map((op, idx) => (
+                {activeLocation.majorOperationsAndWars.map((op, idx) => (
                   <span
                     key={idx}
                     className="px-2.5 py-1 rounded-lg bg-slate-800/80 border border-slate-700 text-xs text-slate-200"
@@ -260,7 +307,7 @@ export default function StrategicDefenceMap() {
                 Associated Heroes of Valor:
               </span>
               <div className="space-y-2">
-                {selectedLocation.associatedHeroes.map((hero, idx) => (
+                {activeLocation.associatedHeroes.map((hero, idx) => (
                   <div
                     key={idx}
                     className="p-3 rounded-xl bg-slate-950/40 border border-slate-800/80 flex items-start gap-2.5 text-xs"
@@ -286,7 +333,7 @@ export default function StrategicDefenceMap() {
                 What CDS / NDA Aspirants Must Remember:
               </span>
               <ul className="text-xs text-emerald-200/90 space-y-1">
-                {selectedLocation.examHighlights.map((hi, idx) => (
+                {activeLocation.examHighlights.map((hi, idx) => (
                   <li key={idx} className="flex items-start gap-1.5 leading-relaxed">
                     <span className="text-emerald-400 font-bold">•</span>
                     <span>{hi}</span>
