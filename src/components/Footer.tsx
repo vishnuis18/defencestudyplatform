@@ -7,15 +7,16 @@ import { Shield, Medal, BookOpen, GraduationCap, Heart, ExternalLink, MapPin } f
 
 export default function Footer() {
   return (
-    <footer className="bg-slate-950 border-t border-slate-800/80 text-slate-400 mt-20">
+    <footer className="bg-[#05080f] border-t border-slate-800/80 text-slate-400 mt-14">
+      <div className="tiranga-hairline w-full opacity-75" />
       {/* Patriotic Banner */}
-      <div className="bg-gradient-to-r from-amber-950/40 via-slate-900 to-emerald-950/40 border-b border-slate-800/60 py-8 px-4 text-center">
-        <div className="max-w-4xl mx-auto space-y-2">
+      <div className="bg-gradient-to-r from-amber-950/35 via-slate-900/90 to-emerald-950/35 border-b border-slate-800/60 py-8 px-4 text-center">
+        <div className="max-w-4xl mx-auto space-y-2.5">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-semibold">
             <Heart className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
             <span>National Military Heritage &amp; Educational Archive</span>
           </div>
-          <p className="text-sm md:text-base font-serif italic text-slate-200">
+          <p className="text-sm md:text-base font-serif italic text-slate-200 leading-relaxed">
             &quot;Our flag does not fly because the wind moves it; it flies with the last breath of each soldier who died protecting it.&quot;
           </p>
           <p className="text-xs text-slate-400">
@@ -25,7 +26,7 @@ export default function Footer() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
           {/* Brand & Vision */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">

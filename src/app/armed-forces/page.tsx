@@ -245,7 +245,7 @@ export default function ArmedForcesPage() {
                   {EQUIVALENT_RANKS.map((rank, idx) => (
                     <tr
                       key={idx}
-                      className="hover:bg-slate-850/60 transition-colors"
+                      className="hover:bg-slate-800/50 transition-colors"
                     >
                       <td className="p-3.5 font-semibold text-slate-100">
                         {rank.army}

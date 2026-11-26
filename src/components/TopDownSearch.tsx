@@ -244,7 +244,7 @@ export default function TopDownSearch({ className = "" }: { className?: string }
             setIsOpen(true);
           }}
           placeholder="Search heroes, missiles, battles, medals..."
-          className="w-full pl-9 pr-16 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-850 focus:bg-slate-900 border border-slate-750/80 focus:border-amber-500/60 text-slate-100 placeholder:text-slate-500 text-xs focus:outline-none focus:ring-1 focus:ring-amber-500/40 transition-all shadow-inner"
+          className="w-full h-9 pl-9 pr-16 rounded-xl bg-slate-900/80 hover:bg-slate-900 focus:bg-slate-900 border border-slate-700/70 focus:border-amber-500/60 text-slate-100 placeholder:text-slate-400/80 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500/20 transition-all shadow-inner"
         />
 
         <Search className="absolute left-3 w-4 h-4 text-amber-400 pointer-events-none" />
@@ -326,7 +326,7 @@ export default function TopDownSearch({ className = "" }: { className?: string }
                         <span className="text-xs font-bold text-slate-100 group-hover:text-amber-300 transition-colors truncate">
                           {item.title}
                         </span>
-                        <span className="text-[9px] uppercase font-bold px-1.5 py-0.2 rounded bg-slate-800 text-amber-400/90 border border-slate-700 shrink-0">
+                        <span className="text-[9px] uppercase font-bold px-1.5 py-0.5 rounded bg-slate-800 text-amber-400/90 border border-slate-700 shrink-0 leading-none">
                           {item.tag}
                         </span>
                       </div>
@@ -354,7 +354,7 @@ export default function TopDownSearch({ className = "" }: { className?: string }
 
           {/* Clean Dropdown Footer */}
           <div className="px-3 py-1.5 bg-slate-950/70 border-t border-slate-800/60 flex items-center justify-between text-[10px] text-slate-500">
-            <span>Press <kbd className="px-1 py-0.2 bg-slate-800 rounded text-slate-300">ESC</kbd> to close</span>
+            <span>Press <kbd className="px-1.5 py-0.5 bg-slate-800 rounded text-slate-300">ESC</kbd> to close</span>
             <span className="text-amber-400/80 font-medium">Veer Bharat Search</span>
           </div>
         </div>

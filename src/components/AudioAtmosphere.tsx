@@ -1,9 +1,14 @@
 "use client";
 
+export default function AudioAtmosphere() {
+  return null;
+}
+
+/* Commented out Fanfare / Ceremonial Bugle audio control
 import React, { useState, useEffect, useRef } from "react";
 import { Volume2, VolumeX, Radio, Sparkles } from "lucide-react";
 
-export default function AudioAtmosphere() {
+export function AudioAtmospherePlayer() {
   const [isPlaying, setIsPlaying] = useState(false);
   const audioCtxRef = useRef<AudioContext | null>(null);
   const isPlayingRef = useRef(false);
@@ -120,3 +125,4 @@ export default function AudioAtmosphere() {
     </button>
   );
 }
+*/

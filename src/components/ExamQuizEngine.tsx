@@ -137,7 +137,7 @@ export default function ExamQuizEngine() {
                   className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                     selectedExam === exam
                       ? "bg-amber-500 text-slate-950 shadow-md font-bold"
-                      : "bg-slate-800 text-slate-300 hover:bg-slate-750 border border-slate-700/60"
+                      : "bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700/60"
                   }`}
                 >
                   {exam}

@@ -196,7 +196,7 @@ export default function HeroesPage() {
 
               <Link
                 href={`/heroes/${hero.id}`}
-                className="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-750 text-slate-300 hover:text-white border border-slate-700 transition-colors"
+                className="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition-colors"
                 title="Open dedicated reader page"
               >
                 <ExternalLink className="w-4 h-4" />

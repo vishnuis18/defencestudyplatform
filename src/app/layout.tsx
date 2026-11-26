@@ -31,7 +31,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="dark h-full antialiased scroll-smooth">
-      <body className="min-h-full flex flex-col bg-[#090d14] text-[#f0f4f8]">
+      <body className="min-h-full flex flex-col bg-[#070b12] text-[#f0f4f8] selection:bg-amber-500/30 selection:text-amber-200">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

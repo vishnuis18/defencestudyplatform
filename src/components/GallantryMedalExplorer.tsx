@@ -325,7 +325,7 @@ export default function GallantryMedalExplorer() {
                 onClick={() => handleOpenRecipientStory(rec.slug)}
                 className={`p-4 rounded-2xl border transition-all flex flex-col justify-between group ${
                   rec.slug
-                    ? "bg-slate-900/90 border-slate-800 hover:border-amber-500/60 hover:bg-slate-850 cursor-pointer shadow-md"
+                    ? "bg-slate-900/90 border-slate-800 hover:border-amber-500/60 hover:bg-slate-800/90 cursor-pointer shadow-md"
                     : "bg-slate-950/60 border-slate-800/80"
                 }`}
               >

@@ -75,24 +75,25 @@ export default function Stopwatch() {
       {/* Stopwatch Toggle Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all duration-200 ${
+        className={`h-9 flex items-center gap-1.5 px-3 rounded-xl border text-xs font-semibold transition-all duration-200 ${
           isRunning
             ? "bg-amber-500/20 text-amber-300 border-amber-500/50 shadow-[0_0_12px_rgba(245,158,11,0.25)] animate-pulse"
             : isOpen
             ? "bg-slate-800 text-amber-300 border-amber-500/40"
-            : "bg-[#0d131f]/90 text-slate-300 hover:text-white border-amber-500/20 hover:border-amber-500/40 hover:bg-slate-900"
+            : "bg-slate-900/75 text-slate-200 hover:text-white border-slate-800 hover:border-amber-500/40 hover:bg-slate-900"
         }`}
         aria-label="Toggle Stopwatch"
+        title="Defence Exam Stopwatch"
       >
-        <Timer className={`w-3.5 h-3.5 ${isRunning ? "text-amber-400 animate-spin" : "text-amber-400"}`} />
-        <span className="hidden xs:inline">Stopwatch</span>
+        <Timer className={`w-3.5 h-3.5 shrink-0 ${isRunning ? "text-amber-400 animate-spin" : "text-amber-400"}`} />
+        <span className="hidden xl:inline">Stopwatch</span>
         {isRunning && (
-          <span className="font-mono text-[11px] text-amber-300 font-bold ml-0.5">
+          <span className="font-mono text-[11px] text-amber-300 font-bold ml-0.5 tabular-nums">
             {hhmmss.slice(3)}
           </span>
         )}
         <ChevronDown
-          className={`w-3 h-3 text-slate-400 transition-transform duration-200 ${
+          className={`w-3 h-3 text-slate-400 transition-transform duration-200 shrink-0 ${
             isOpen ? "rotate-180 text-amber-400" : ""
           }`}
         />

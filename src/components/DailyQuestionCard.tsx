@@ -35,31 +35,32 @@ export default function DailyQuestionCard() {
   const isCorrect = selectedOption === question.correctOptionIndex;
 
   return (
-    <div className="relative overflow-hidden rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border border-amber-500/30 p-6 shadow-xl">
+    <div className="relative h-full flex flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-b from-slate-900/95 to-slate-950 border border-amber-500/30 p-6 sm:p-7 shadow-xl">
       {/* Background Subtle Accent */}
       <div className="absolute top-0 right-0 w-48 h-48 bg-amber-500/5 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="flex items-center justify-between gap-2 mb-4">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/40">
-          <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-          <span>Daily Defence GK • Question of the Day</span>
+      <div>
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/40">
+            <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+            <span>Daily Defence GK • Question of the Day</span>
+          </div>
+          {question.examCitation && (
+            <span className="text-[11px] font-mono text-slate-400">
+              {question.examCitation}
+            </span>
+          )}
         </div>
-        {question.examCitation && (
-          <span className="text-[11px] font-mono text-slate-400">
-            {question.examCitation}
-          </span>
-        )}
-      </div>
 
-      <h3 className="text-base sm:text-lg font-bold text-slate-100 mb-4 leading-snug">
-        {question.question}
-      </h3>
+        <h3 className="text-base sm:text-lg font-bold text-slate-100 mb-5 leading-snug">
+          {question.question}
+        </h3>
 
-      {/* Options */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-5">
-        {question.options.map((opt, idx) => {
-          const letter = String.fromCharCode(65 + idx);
-          let btnStyle = "bg-slate-800/80 text-slate-200 border-slate-700/80 hover:bg-slate-750 hover:border-amber-500/40";
+        {/* Options */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+          {question.options.map((opt, idx) => {
+            const letter = String.fromCharCode(65 + idx);
+            let btnStyle = "bg-slate-800/75 text-slate-200 border-slate-700/80 hover:bg-slate-800 hover:border-amber-500/40";
 
           if (submitted) {
             if (idx === question.correctOptionIndex) {
@@ -110,8 +111,10 @@ export default function DailyQuestionCard() {
         </div>
       )}
 
-      {/* Bottom CTA to Full Exam Engine */}
-      <div className="flex items-center justify-between pt-2 border-t border-slate-800 text-xs">
+        {/* Bottom CTA to Full Exam Engine */}
+      </div>
+
+      <div className="flex items-center justify-between pt-3 mt-2 border-t border-slate-800/80 text-xs">
         <span className="text-slate-400">
           Targeting NDA, CDS, AFCAT, or CAPF?
         </span>

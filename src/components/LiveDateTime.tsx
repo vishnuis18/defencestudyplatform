@@ -7,17 +7,15 @@ import {
   ChevronLeft,
   ChevronRight,
   Globe,
-  X,
-  RotateCcw
+  X
 } from "lucide-react";
 
 export default function LiveDateTime() {
-  const [mounted, setMounted] = useState(false);
   const [now, setNow] = useState<Date | null>(null);
 
   // Calendar popover state
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
-  const [viewDate, setViewDate] = useState<Date>(new Date());
+  const [viewDate, setViewDate] = useState<Date>(() => new Date());
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
 
   // Time info popover state
@@ -26,17 +24,21 @@ export default function LiveDateTime() {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setMounted(true);
-    const currentDate = new Date();
-    setNow(currentDate);
-    setViewDate(currentDate);
-    setSelectedDate(currentDate);
+    const initTimer = setTimeout(() => {
+      const currentDate = new Date();
+      setNow(currentDate);
+      setViewDate(currentDate);
+      setSelectedDate(currentDate);
+    }, 0);
 
     const interval = setInterval(() => {
       setNow(new Date());
     }, 1000);
 
-    return () => clearInterval(interval);
+    return () => {
+      clearTimeout(initTimer);
+      clearInterval(interval);
+    };
   }, []);
 
   // Handle click outside and Escape key press
@@ -69,7 +71,7 @@ export default function LiveDateTime() {
     };
   }, [isCalendarOpen, isTimeInfoOpen]);
 
-  if (!mounted || !now) {
+  if (!now) {
     return (
       <div className="flex items-center gap-3 px-3 py-1.5 rounded-xl bg-slate-900/80 border border-slate-800 text-xs text-slate-400 font-mono animate-pulse">
         <div className="w-24 h-4 bg-slate-800 rounded"></div>
@@ -185,14 +187,14 @@ export default function LiveDateTime() {
       {/* Header Bar Pill */}
       <div className="flex items-center gap-2 sm:gap-3 text-xs select-none">
         {/* Desktop / Tablet view */}
-        <div className="hidden sm:flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-[#0d131f]/90 border border-amber-500/20 text-slate-200 shadow-inner font-mono">
+        <div className="hidden sm:flex h-9 items-center gap-2 px-2.5 rounded-xl bg-slate-900/75 border border-slate-800 hover:border-amber-500/30 text-slate-200 shadow-inner font-mono transition-colors">
           {/* Interactive Date Button */}
           <button
             onClick={() => {
               setIsCalendarOpen(!isCalendarOpen);
               setIsTimeInfoOpen(false);
             }}
-            className={`flex items-center gap-1.5 py-0.5 px-1.5 rounded-lg transition-all ${
+            className={`flex items-center gap-1.5 py-1 px-1.5 rounded-lg transition-all ${
               isCalendarOpen
                 ? "bg-amber-500/25 text-amber-300 ring-1 ring-amber-500/50"
                 : "text-slate-300 hover:text-amber-300 hover:bg-amber-500/10"
@@ -200,12 +202,12 @@ export default function LiveDateTime() {
             title="Click to open interactive Calendar"
           >
             <CalendarIcon className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-            <span className="font-medium tracking-tight text-amber-200/90">
+            <span className="font-medium tracking-tight text-amber-200/90 whitespace-nowrap">
               {formattedDate}
             </span>
           </button>
 
-          <span className="text-slate-600 font-sans">|</span>
+          <span className="text-slate-700 font-sans">|</span>
 
           {/* Interactive Time Button */}
           <button
@@ -213,7 +215,7 @@ export default function LiveDateTime() {
               setIsTimeInfoOpen(!isTimeInfoOpen);
               setIsCalendarOpen(false);
             }}
-            className={`flex items-center gap-1.5 py-0.5 px-1.5 rounded-lg transition-all ${
+            className={`flex items-center gap-1.5 py-1 px-1.5 rounded-lg transition-all ${
               isTimeInfoOpen
                 ? "bg-emerald-500/25 text-emerald-300 ring-1 ring-emerald-500/50"
                 : "text-slate-100 hover:text-emerald-300 hover:bg-emerald-500/10"
@@ -221,7 +223,7 @@ export default function LiveDateTime() {
             title="Click for Timezone & System Clock Info"
           >
             <Clock className="w-3.5 h-3.5 text-emerald-400 shrink-0 animate-pulse" />
-            <span className="tabular-nums text-emerald-300 tracking-wider font-semibold">
+            <span className="tabular-nums text-emerald-300 tracking-wide font-semibold whitespace-nowrap">
               {formattedTime}
             </span>
           </button>
